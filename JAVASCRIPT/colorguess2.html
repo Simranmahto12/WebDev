@@ -1,0 +1,1908 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Little Learners - Toddler Color & Animal Game</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: "Comic Sans MS", "Chalkboard SE", "Arial Rounded MT Bold", Arial, sans-serif;
+            background: linear-gradient(180deg, #9be2ff 0%, #d4f4ff 55%, #b8f2b6 78%, #7ed957 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .kids-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .kids-bg svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @keyframes floatCloud {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(22px); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        .cloud-1 { animation: floatCloud 9s ease-in-out infinite; }
+        .cloud-2 { animation: floatCloud 12s ease-in-out infinite reverse; }
+        .sun-group { transform-origin: 90px 85px; animation: twinkle 5s ease-in-out infinite; }
+
+        .game {
+            position: relative;
+            z-index: 1;
+            background: #fffdf4;
+            max-width: 920px;
+            width: 94%;
+            margin: 24px auto;
+            padding: 24px 26px 28px;
+            border-radius: 36px;
+            border: 8px solid #f59e0b;
+            box-shadow: 0 12px 0 #b45309, 0 20px 38px rgba(0, 0, 0, 0.22);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            display: inline-block;
+            background: linear-gradient(180deg, #ff7eb3 0%, #ff477e 100%);
+            color: #ffffff;
+            margin: -48px auto 14px;
+            padding: 10px 32px;
+            border-radius: 28px;
+            border: 4px solid #ffffff;
+            font-size: 28px;
+            text-shadow: 0 3px 0 #c9184a;
+            box-shadow: 0 6px 0 #c9184a, 0 10px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .hud-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .hud-badge {
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+            border: 3px solid #ffffff;
+            white-space: nowrap;
+        }
+
+        .hud-score {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+            box-shadow: 0 5px 0 #b45309;
+        }
+
+        .home-btn {
+            background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+            color: #ffffff;
+            padding: 8px 16px;
+            margin: 0;
+            font-size: 15px;
+            border-radius: 22px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 0 #1d4ed8;
+        }
+
+        .home-btn:active {
+            box-shadow: 0 1px 0 #1d4ed8;
+        }
+
+        .parents-btn {
+            background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
+            color: #ffffff;
+            padding: 8px 16px;
+            margin: 0;
+            font-size: 15px;
+            border-radius: 22px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 0 #6b21a8;
+        }
+
+        .parents-btn:active {
+            box-shadow: 0 1px 0 #6b21a8;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .sub-instruction {
+            font-size: 20px;
+            color: #6b21a8;
+            margin: 4px 0 16px;
+            font-weight: bold;
+        }
+
+        /* Homepage 6 Activity Cards */
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .activity-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 12px;
+            margin: 0;
+            border-radius: 28px;
+            border: 4px solid #ffffff;
+            color: #1e293b;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .activity-card:active {
+            transform: translateY(4px);
+        }
+
+        .activity-icon {
+            font-size: 46px;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .card-learn {
+            background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%);
+            box-shadow: 0 7px 0 #0284c7, 0 10px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-balloon {
+            background: linear-gradient(180deg, #fbcfe8 0%, #f9a8d4 100%);
+            box-shadow: 0 7px 0 #db2777, 0 10px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-match {
+            background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+            box-shadow: 0 7px 0 #ca8a04, 0 10px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-coloring {
+            background: linear-gradient(180deg, #bbf7d0 0%, #86efac 100%);
+            box-shadow: 0 7px 0 #16a34a, 0 10px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-animals {
+            background: linear-gradient(180deg, #e9d5ff 0%, #d8b4fe 100%);
+            box-shadow: 0 7px 0 #9333ea, 0 10px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-rewards {
+            background: linear-gradient(180deg, #fed7aa 0%, #fdba74 100%);
+            box-shadow: 0 7px 0 #ea580c, 0 10px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Learn Colors & Swatch Grid */
+        .color-tiles {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .color-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 8px;
+            margin: 0;
+            border-radius: 22px;
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+            box-shadow: 0 5px 0 #94a3b8;
+            font-size: 16px;
+            color: #1e293b;
+        }
+
+        .color-tile:hover {
+            transform: translateY(-2px);
+        }
+
+        .color-dot {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 3px solid #334155;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0;
+            padding: 14px 12px;
+            font-size: 19px;
+            color: #1e293b;
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+            border: 3px solid #cbd5e1;
+            border-radius: 20px;
+            box-shadow: 0 6px 0 #94a3b8, inset 0 3px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .option .color-dot {
+            width: 28px;
+            height: 28px;
+            border-width: 2.5px;
+        }
+
+        /* Balloon Pop Area */
+        .balloon-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        #balloonField {
+            position: relative;
+            height: 270px;
+            background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%);
+            border: 4px solid #7dd3fc;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 14px;
+            overflow: hidden;
+            box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes bobBalloon {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-16px); }
+        }
+
+        .balloon-btn {
+            background: transparent;
+            border: none;
+            padding: 4px;
+            margin: 0;
+            cursor: pointer;
+            animation: bobBalloon 3.2s ease-in-out infinite;
+            transition: transform 0.2s ease, opacity 0.25s ease;
+        }
+
+        .balloon-btn:hover {
+            transform: scale(1.12);
+        }
+
+        .balloon-btn.popped {
+            transform: scale(1.35);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .balloon-btn svg {
+            width: 88px;
+            height: 126px;
+        }
+
+        /* Magic Coloring */
+        .coloring-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            margin: 0;
+            border-radius: 18px;
+            background: #fef3c7;
+            border: 3px solid #fbbf24;
+            box-shadow: 0 4px 0 #d97706;
+            font-size: 15px;
+            color: #78350f;
+        }
+
+        .tab-btn.active {
+            background: #fde047;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #d97706;
+        }
+
+        #coloringCanvas {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
+            border-radius: 28px;
+            border: 5px solid #86efac;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 0 #22c55e;
+        }
+
+        #coloringCanvas svg {
+            width: 185px;
+            height: 185px;
+        }
+
+        .paint-part {
+            cursor: pointer;
+            transition: fill 0.25s ease;
+        }
+
+        .paint-palette {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .paint-btn {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto;
+            padding: 0;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .paint-btn.selected {
+            transform: scale(1.15);
+            border-color: #1e293b;
+        }
+
+        /* Animal World */
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .animal-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px 10px;
+            margin: 0;
+            border-radius: 24px;
+            background: #ffffff;
+            border: 4px solid #d8b4fe;
+            box-shadow: 0 6px 0 #a855f7;
+            color: #4c1d95;
+            font-size: 17px;
+        }
+
+        .animal-card svg {
+            width: 82px;
+            height: 82px;
+            margin-bottom: 6px;
+        }
+
+        /* Rewards & Parent Dashboard */
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            text-align: left;
+        }
+
+        .reward-panel {
+            background: #ffffff;
+            border: 4px solid #fcd34d;
+            border-radius: 26px;
+            padding: 16px 18px;
+            box-shadow: 0 6px 0 #f59e0b;
+        }
+
+        .reward-panel h3 {
+            margin: 0 0 10px;
+            color: #7c2d12;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .badges-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .badge-item {
+            padding: 8px;
+            border-radius: 16px;
+            background: #fef9c3;
+            border: 2px solid #fde047;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: #713f12;
+        }
+
+        .badge-item.locked {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #94a3b8;
+            opacity: 0.7;
+        }
+
+        .progress-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 10px;
+            margin-bottom: 6px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            font-size: 15px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        @media (max-width: 720px) {
+            .home-grid,
+            .animal-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .color-tiles {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .rewards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .play-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            margin-top: 18px;
+        }
+
+        .stage-col {
+            flex: 0 0 240px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .controls-col {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 700px) {
+            .play-area {
+                flex-direction: column;
+                gap: 14px;
+            }
+            .stage-col {
+                flex: none;
+                width: 100%;
+            }
+            .top-bar {
+                justify-content: center;
+            }
+        }
+
+        .hud-time {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            box-shadow: 0 5px 0 #0369a1;
+        }
+
+        .hud-score {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+            box-shadow: 0 5px 0 #b45309;
+        }
+
+        #colorBox {
+            width: 190px;
+            height: 190px;
+            margin: 12px auto 0;
+            border-radius: 30px;
+            border: 5px solid #60a5fa;
+            background: radial-gradient(circle, #ffffff 45%, #e0f2fe 100%);
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.06), 0 6px 0 #3b82f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #colorBox svg {
+            width: 145px;
+            height: 145px;
+            transition: transform 0.2s ease;
+        }
+
+        .shape-picker {
+            margin: 12px 0 6px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #7c2d12;
+        }
+
+        .shape-picker select {
+            padding: 7px 14px;
+            border-radius: 16px;
+            border: 3px solid #fbbf24;
+            background: #fffbeb;
+            color: #78350f;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #d97706;
+        }
+
+        button {
+            padding: 14px 20px;
+            margin: 6px;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: bold;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(4px);
+        }
+
+        #options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .option {
+            margin: 0;
+            padding: 15px 12px;
+            font-size: 19px;
+            color: #1e293b;
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+            border: 3px solid #cbd5e1;
+            border-radius: 20px;
+            box-shadow: 0 6px 0 #94a3b8, inset 0 3px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .option:hover {
+            background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%);
+            border-color: #facc15;
+            box-shadow: 0 6px 0 #ca8a04, inset 0 3px 0 rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .option:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #94a3b8;
+        }
+
+        #questionText {
+            margin: 8px 0 6px;
+            color: #6b21a8;
+            font-size: 22px;
+        }
+
+        #result {
+            font-size: 22px;
+            font-weight: bold;
+            color: #0f766e;
+            min-height: 28px;
+            margin: 10px 0;
+        }
+
+        #progress {
+            width: 100%;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 14px;
+            border: 3px solid #cbd5e1;
+            overflow: hidden;
+            box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        #bar {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+            border-radius: 10px;
+            box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45);
+            transition: width 0.4s linear;
+        }
+
+        #next {
+            background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+            color: #ffffff;
+            border: 3px solid #ffffff;
+            text-shadow: 0 2px 0 #15803d;
+            box-shadow: 0 6px 0 #15803d;
+        }
+
+        #next:active:not(:disabled) {
+            box-shadow: 0 2px 0 #15803d;
+        }
+
+        #next:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        #restart {
+            background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
+            color: #ffffff;
+            border: 3px solid #ffffff;
+            text-shadow: 0 2px 0 #6b21a8;
+            box-shadow: 0 6px 0 #6b21a8;
+        }
+
+        #restart:active {
+            box-shadow: 0 2px 0 #6b21a8;
+        }
+
+        .sound-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 0;
+        }
+
+        .toggle-btn {
+            padding: 8px 16px;
+            margin: 0;
+            font-size: 14px;
+            border-radius: 22px;
+            background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%);
+            color: #166534;
+            border: 2px solid #4ade80;
+            box-shadow: 0 4px 0 #22c55e;
+        }
+
+        .toggle-btn:active {
+            box-shadow: 0 1px 0 #22c55e;
+        }
+
+        .toggle-btn.off {
+            background: linear-gradient(180deg, #fee2e2 0%, #fca5a5 100%);
+            color: #991b1b;
+            border-color: #f87171;
+            box-shadow: 0 4px 0 #dc2626;
+        }
+
+        @keyframes happyDance {
+            0%   { transform: scale(1) rotate(0deg); }
+            25%  { transform: scale(1.22) translateY(-12px) rotate(-8deg); }
+            50%  { transform: scale(1.18) translateY(0px) rotate(8deg); }
+            75%  { transform: scale(1.22) translateY(-8px) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes gentleWobble {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        #colorBox.celebrate svg {
+            animation: happyDance 0.7s ease-in-out;
+        }
+
+        #colorBox.oops svg {
+            animation: gentleWobble 0.4s ease-in-out;
+        }
+
+        @keyframes popBounce {
+            0%   { opacity: 0; transform: translate(-50%, -40%) scale(0.4); }
+            60%  { opacity: 1; transform: translate(-50%, -50%) scale(1.14); }
+            80%  { transform: translate(-50%, -50%) scale(0.95); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        #happyPopup {
+            display: none;
+            position: fixed;
+            top: 22%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #fff59d, #ffd54f);
+            color: #6a1b9a;
+            border: 4px solid #ff8f00;
+            border-radius: 30px;
+            padding: 16px 30px;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        #happyPopup.show {
+            display: block;
+            animation: popBounce 0.45s ease-out forwards;
+        }
+
+        #confettiLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 15;
+            overflow: hidden;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.7) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot));
+            }
+        }
+
+        .confetti-piece {
+            position: absolute;
+            font-size: 26px;
+            animation: confettiFall 1.15s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.9);
+                opacity: 0;
+            }
+            15% { opacity: 0.75; }
+            50% { transform: translateY(-45vh) translateX(18px) scale(1.05); }
+            85% { opacity: 0.75; }
+            100% {
+                transform: translateY(-95vh) translateX(-14px) scale(0.95);
+                opacity: 0;
+            }
+        }
+
+        @keyframes flutterAround {
+            0%, 100% { transform: translate(0px, 0px) rotate(-6deg); }
+            25% { transform: translate(24px, -18px) rotate(6deg); }
+            50% { transform: translate(45px, 6px) rotate(-4deg); }
+            75% { transform: translate(18px, 18px) rotate(8deg); }
+        }
+
+        @keyframes flowerSway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(6deg); }
+        }
+
+        @keyframes rainbowPulse {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes starBlink {
+            0%, 100% { opacity: 0.35; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .rainbow-arc { animation: rainbowPulse 6s ease-in-out infinite; }
+        .flower-sway { transform-box: fill-box; transform-origin: center; animation: flowerSway 3.5s ease-in-out infinite; }
+        .sky-star { transform-box: fill-box; transform-origin: center; animation: starBlink 3s ease-in-out infinite; }
+
+        .floating-deco {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 30px;
+            animation: floatUp linear infinite;
+        }
+
+        .flutter-deco {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 32px;
+            animation: flutterAround 6s ease-in-out infinite;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="kids-bg" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft pastel rainbow -->
+        <g class="rainbow-arc">
+            <path d="M 160 520 A 440 440 0 0 1 1040 520" fill="none" stroke="rgba(255, 138, 128, 0.35)" stroke-width="22"/>
+            <path d="M 182 520 A 418 418 0 0 1 1018 520" fill="none" stroke="rgba(255, 209, 128, 0.35)" stroke-width="22"/>
+            <path d="M 204 520 A 396 396 0 0 1 996 520" fill="none" stroke="rgba(255, 255, 141, 0.4)" stroke-width="22"/>
+            <path d="M 226 520 A 374 374 0 0 1 974 520" fill="none" stroke="rgba(185, 246, 202, 0.38)" stroke-width="22"/>
+            <path d="M 248 520 A 352 352 0 0 1 952 520" fill="none" stroke="rgba(128, 216, 255, 0.35)" stroke-width="22"/>
+        </g>
+
+        <!-- Twinkling Sky Stars -->
+        <text x="210" y="75" font-size="22" class="sky-star">✨</text>
+        <text x="1080" y="85" font-size="24" class="sky-star" style="animation-delay: 1.2s;">⭐</text>
+        <text x="820" y="70" font-size="20" class="sky-star" style="animation-delay: 2.1s;">✨</text>
+
+        <!-- Smiling Sun -->
+        <g class="sun-group">
+            <circle cx="95" cy="90" r="52" fill="#ffe066" stroke="#ffb703" stroke-width="4"/>
+            <circle cx="78" cy="84" r="5" fill="#5c3a21"/>
+            <circle cx="112" cy="84" r="5" fill="#5c3a21"/>
+            <circle cx="72" cy="96" r="6" fill="#ff9ebb" opacity="0.7"/>
+            <circle cx="118" cy="96" r="6" fill="#ff9ebb" opacity="0.7"/>
+            <path d="M 82 100 Q 95 113 108 100" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- Fluffy Clouds -->
+        <g class="cloud-1" fill="#ffffff" opacity="0.92">
+            <circle cx="280" cy="115" r="32"/>
+            <circle cx="318" cy="105" r="40"/>
+            <circle cx="358" cy="118" r="30"/>
+            <rect x="275" y="115" width="88" height="32" rx="16"/>
+        </g>
+
+        <g class="cloud-2" fill="#ffffff" opacity="0.9">
+            <circle cx="930" cy="145" r="34"/>
+            <circle cx="972" cy="132" r="44"/>
+            <circle cx="1015" cy="146" r="32"/>
+            <rect x="925" y="144" width="95" height="34" rx="17"/>
+        </g>
+
+        <!-- Rolling Green Hills -->
+        <path d="M -50 660 Q 280 540 620 650 T 1250 630 L 1250 820 L -50 820 Z" fill="#95e06c"/>
+        <path d="M -50 700 Q 360 610 740 700 T 1250 680 L 1250 820 L -50 820 Z" fill="#6ecb63"/>
+
+        <!-- Little Flowers on Hills -->
+        <g transform="translate(110, 695)"><g class="flower-sway">
+            <circle cx="0" cy="-10" r="7" fill="#ff8fab"/>
+            <circle cx="10" cy="0" r="7" fill="#ff8fab"/>
+            <circle cx="0" cy="10" r="7" fill="#ff8fab"/>
+            <circle cx="-10" cy="0" r="7" fill="#ff8fab"/>
+            <circle cx="0" cy="0" r="6" fill="#ffe066"/>
+        </g></g>
+        <g transform="translate(1070, 685)"><g class="flower-sway" style="animation-delay: 0.8s;">
+            <circle cx="0" cy="-10" r="7" fill="#ffd166"/>
+            <circle cx="10" cy="0" r="7" fill="#ffd166"/>
+            <circle cx="0" cy="10" r="7" fill="#ffd166"/>
+            <circle cx="-10" cy="0" r="7" fill="#ffd166"/>
+            <circle cx="0" cy="0" r="6" fill="#ffffff"/>
+        </g></g>
+        <g transform="translate(230, 745)"><g class="flower-sway" style="animation-delay: 1.4s;">
+            <circle cx="0" cy="-9" r="6" fill="#ffffff"/>
+            <circle cx="9" cy="0" r="6" fill="#ffffff"/>
+            <circle cx="0" cy="9" r="6" fill="#ffffff"/>
+            <circle cx="-9" cy="0" r="6" fill="#ffffff"/>
+            <circle cx="0" cy="0" r="5" fill="#ffb703"/>
+        </g></g>
+        <g transform="translate(960, 750)"><g class="flower-sway" style="animation-delay: 2s;">
+            <circle cx="0" cy="-9" r="6" fill="#c77dff"/>
+            <circle cx="9" cy="0" r="6" fill="#c77dff"/>
+            <circle cx="0" cy="9" r="6" fill="#c77dff"/>
+            <circle cx="-9" cy="0" r="6" fill="#c77dff"/>
+            <circle cx="0" cy="0" r="5" fill="#ffe066"/>
+        </g></g>
+    </svg>
+</div>
+
+<!-- Animated floating balloons, bubbles & fluttering friends around the game -->
+<div class="floating-deco" style="left: 6%; bottom: -40px; animation-duration: 11s; animation-delay: 0s;" aria-hidden="true">🎈</div>
+<div class="floating-deco" style="left: 15%; bottom: -40px; animation-duration: 14s; animation-delay: 3s;" aria-hidden="true">🫧</div>
+<div class="floating-deco" style="right: 8%; bottom: -40px; animation-duration: 12s; animation-delay: 1.5s;" aria-hidden="true">🎈</div>
+<div class="floating-deco" style="right: 17%; bottom: -40px; animation-duration: 15s; animation-delay: 5s;" aria-hidden="true">🫧</div>
+
+<div class="flutter-deco" style="left: 8%; top: 38%;" aria-hidden="true">🦋</div>
+<div class="flutter-deco" style="right: 9%; top: 32%; animation-delay: 2s;" aria-hidden="true">🐝</div>
+<div class="flutter-deco" style="left: 11%; top: 64%; animation-delay: 1s;" aria-hidden="true">🐦</div>
+
+<div id="confettiLayer" aria-hidden="true"></div>
+<div id="happyPopup" role="status" aria-live="polite"></div>
+
+<div class="game">
+
+    <h1>🌈 Little Learners</h1>
+
+    <div class="top-bar">
+        <div class="sound-controls">
+            <button id="homeBtn" class="home-btn" onclick="goHome()" style="display: none;">⬅️ Back to Games</button>
+            <button id="soundToggle" class="toggle-btn" onclick="toggleSound()">🔊 Sound: ON</button>
+            <button id="voiceToggle" class="toggle-btn" onclick="toggleVoice()">🗣️ Voice: ON</button>
+        </div>
+
+        <div class="hud-row">
+            <div class="hud-badge hud-score">⭐ Stars: <span id="score">0</span></div>
+            <button class="parents-btn" onclick="openActivity('rewards')">👨‍👩‍👧 Parents</button>
+        </div>
+    </div>
+
+    <!-- 1. HOMEPAGE -->
+    <div id="screen-home" class="screen active">
+        <div class="sub-instruction">Tap a fun game to play! 😊</div>
+        <div class="home-grid">
+            <button class="activity-card card-learn" onclick="openActivity('learn')">
+                <span class="activity-icon">🎨</span>
+                Learn Colors
+            </button>
+            <button class="activity-card card-balloon" onclick="openActivity('balloon')">
+                <span class="activity-icon">🎈</span>
+                Balloon Pop
+            </button>
+            <button class="activity-card card-match" onclick="openActivity('match')">
+                <span class="activity-icon">🧩</span>
+                Match Colors
+            </button>
+            <button class="activity-card card-coloring" onclick="openActivity('coloring')">
+                <span class="activity-icon">🖌️</span>
+                Magic Coloring
+            </button>
+            <button class="activity-card card-animals" onclick="openActivity('animals')">
+                <span class="activity-icon">🐾</span>
+                Animal World
+            </button>
+            <button class="activity-card card-rewards" onclick="openActivity('rewards')">
+                <span class="activity-icon">🌟</span>
+                My Rewards
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. LEARN COLORS -->
+    <div id="screen-learn" class="screen">
+        <div class="sub-instruction">Tap any color to see &amp; hear it! 🎵</div>
+        <div class="play-area">
+            <div class="stage-col">
+                <div id="learnStage" style="width: 190px; height: 190px; border-radius: 30px; border: 5px solid #7dd3fc; background: radial-gradient(circle, #ffffff 45%, #e0f2fe 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 0 #0284c7;"></div>
+                <h2 id="learnColorName" style="color: #0284c7; margin: 10px 0 0;">Tap a Color!</h2>
+            </div>
+            <div class="controls-col">
+                <div id="learnTiles" class="color-tiles"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. BALLOON POP -->
+    <div id="screen-balloon" class="screen">
+        <div class="balloon-header">
+            <h2 id="balloonPrompt" style="margin: 0; color: #be185d;">Pop the Red balloon!</h2>
+            <span id="balloonTargetDot" class="color-dot" style="width: 34px; height: 34px;"></span>
+            <button class="tab-btn" onclick="speakBalloonPrompt()">🔊 Hear</button>
+        </div>
+        <div id="balloonField"></div>
+        <h3 id="balloonResult" style="color: #0f766e; margin: 12px 0 6px; min-height: 28px;">Tap the matching balloon! 🎈</h3>
+    </div>
+
+    <!-- 4. MATCH COLORS (Preserved & Upgraded Color Master, no timer pressure) -->
+    <div id="screen-match" class="screen">
+        <div class="play-area">
+            <div class="stage-col">
+                <div class="shape-picker">
+                    <label for="shapeSelect">Object: </label>
+                    <select id="shapeSelect" onchange="updateShape()">
+                        <option value="random">🎲 Random</option>
+                        <option value="apple">🍎 Apple</option>
+                        <option value="ball">⚽ Ball</option>
+                        <option value="cat">🐱 Cat</option>
+                        <option value="fish">🐟 Fish</option>
+                        <option value="butterfly">🦋 Butterfly</option>
+                    </select>
+                </div>
+
+                <div id="colorBox"></div>
+            </div>
+
+            <div class="controls-col">
+                <h2 id="questionText">What is this color?</h2>
+
+                <div id="options"></div>
+
+                <h3 id="result">Tap the matching color! 😊</h3>
+
+                <div class="action-row">
+                    <button id="next" onclick="playSound('click'); nextQuestion()">Next Picture ➡️</button>
+                    <button id="restart" onclick="playSound('click'); startGame()">Start Fresh 🔄</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. MAGIC COLORING -->
+    <div id="screen-coloring" class="screen">
+        <div class="sub-instruction">1. Tap a color &nbsp; 2. Tap the picture! 🖌️</div>
+        <div class="coloring-tabs">
+            <button class="tab-btn active" onclick="selectColoringPicture('apple', this)">🍎 Apple</button>
+            <button class="tab-btn" onclick="selectColoringPicture('butterfly', this)">🦋 Butterfly</button>
+            <button class="tab-btn" onclick="selectColoringPicture('fish', this)">🐟 Fish</button>
+            <button class="tab-btn" onclick="selectColoringPicture('flower', this)">🌸 Flower</button>
+        </div>
+        <div class="play-area">
+            <div class="stage-col">
+                <div id="coloringCanvas"></div>
+            </div>
+            <div class="controls-col">
+                <div id="paintPalette" class="paint-palette"></div>
+                <h3 id="coloringStatus" style="color: #15803d; margin: 6px 0;">Pick a color and tap! ✨</h3>
+                <button class="tab-btn" onclick="clearColoring()">🔄 Clear Picture</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ANIMAL WORLD -->
+    <div id="screen-animals" class="screen">
+        <div class="sub-instruction">Tap any animal to hear its sound! 🐾</div>
+        <div id="animalGrid" class="animal-grid"></div>
+        <h3 id="animalStatus" style="color: #6b21a8; margin: 12px 0 4px; min-height: 28px;">Say hello to the animals! 😊</h3>
+    </div>
+
+    <!-- 7. MY REWARDS & PARENT DASHBOARD -->
+    <div id="screen-rewards" class="screen">
+        <div class="sub-instruction">Look how many stars you earned! 🌟</div>
+        <div class="rewards-grid">
+            <div class="reward-panel">
+                <h3>🏆 My Stickers &amp; Stars</h3>
+                <p id="rewardEncouragement" style="text-align: center; font-weight: bold; color: #b45309; margin: 6px 0 12px;">You are a Super Learner! 🌈</p>
+                <div id="badgesList" class="badges-list"></div>
+            </div>
+
+            <div class="reward-panel">
+                <h3>👨‍👩‍👧 Parent Dashboard</h3>
+                <div id="parentProgressList"></div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <button class="tab-btn" onclick="resetProgress()">🔄 Reset Progress</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    let colors = [
+        {name: "Red", code: "red"},
+        {name: "Blue", code: "blue"},
+        {name: "Green", code: "green"},
+        {name: "Yellow", code: "yellow"},
+        {name: "Orange", code: "orange"},
+        {name: "Pink", code: "pink"},
+        {name: "Purple", code: "purple"},
+        {name: "Brown", code: "brown"}
+    ];
+
+    let score = 0;
+    let time = 30;
+    let answer;
+    let timer;
+    let gameOver = false;
+    let answered = false;
+    let soundEnabled = true;
+    let voiceEnabled = true;
+    let audioCtx = null;
+
+    let currentShape = "apple";
+
+    const shapes = {
+        apple: {
+            label: "Apple",
+            svg: (color) => `
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 30 C58 18, 66 10, 74 12" fill="none" stroke="#5c3a21" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M62 24 C74 12, 90 16, 86 28 C78 32, 66 30, 62 24 Z" fill="#4caf50" stroke="#222" stroke-width="2.5"/>
+                    <path d="M60 34 C42 24, 18 36, 20 66 C22 94, 42 108, 56 104 C59 103, 61 103, 64 104 C78 108, 98 94, 100 66 C102 36, 78 24, 60 34 Z" fill="${color}" stroke="#222" stroke-width="3"/>
+                    <path d="M34 52 C32 60, 34 68, 38 74" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+        },
+        ball: {
+            label: "Ball",
+            svg: (color) => `
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="45" fill="${color}" stroke="#222" stroke-width="3"/>
+                    <path d="M22 36 C42 52, 78 52, 98 36" fill="none" stroke="#222" stroke-width="2.5"/>
+                    <path d="M22 84 C42 68, 78 68, 98 84" fill="none" stroke="#222" stroke-width="2.5"/>
+                    <line x1="60" y1="15" x2="60" y2="105" stroke="#222" stroke-width="2.5"/>
+                    <circle cx="42" cy="38" r="7" fill="rgba(255,255,255,0.45)"/>
+                </svg>`
+        },
+        cat: {
+            label: "Cat",
+            svg: (color) => `
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="24,50 28,16 52,36" fill="${color}" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="96,50 92,16 68,36" fill="${color}" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="30,44 33,24 46,36" fill="#ffb6c1"/>
+                    <polygon points="90,44 87,24 74,36" fill="#ffb6c1"/>
+                    <ellipse cx="60" cy="68" rx="40" ry="34" fill="${color}" stroke="#222" stroke-width="3"/>
+                    <circle cx="45" cy="62" r="5" fill="#222"/>
+                    <circle cx="75" cy="62" r="5" fill="#222"/>
+                    <circle cx="47" cy="60" r="1.8" fill="#fff"/>
+                    <circle cx="77" cy="60" r="1.8" fill="#fff"/>
+                    <polygon points="56,72 64,72 60,77" fill="#ff6b81" stroke="#222" stroke-width="1.5"/>
+                    <path d="M52 82 Q60 88 68 82" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="16" y1="68" x2="34" y2="70" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="16" y1="76" x2="34" y2="75" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="104" y1="68" x2="86" y2="70" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="104" y1="76" x2="86" y2="75" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                </svg>`
+        },
+        fish: {
+            label: "Fish",
+            svg: (color) => `
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="84,60 110,38 110,82" fill="${color}" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M50 30 Q62 16 70 32" fill="${color}" stroke="#222" stroke-width="3"/>
+                    <ellipse cx="52" cy="60" rx="38" ry="26" fill="${color}" stroke="#222" stroke-width="3"/>
+                    <circle cx="32" cy="54" r="5.5" fill="#fff" stroke="#222" stroke-width="2"/>
+                    <circle cx="31" cy="54" r="2.5" fill="#222"/>
+                    <path d="M22 68 Q28 73 35 69" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M54 56 Q62 62 54 68" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`
+        },
+        butterfly: {
+            label: "Butterfly",
+            svg: (color) => `
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="36" cy="46" rx="24" ry="20" fill="${color}" stroke="#222" stroke-width="3"/>
+                    <ellipse cx="84" cy="46" rx="24" ry="20" fill="${color}" stroke="#222" stroke-width="3"/>
+                    <ellipse cx="40" cy="78" rx="18" ry="16" fill="${color}" stroke="#222" stroke-width="3"/>
+                    <ellipse cx="80" cy="78" rx="18" ry="16" fill="${color}" stroke="#222" stroke-width="3"/>
+                    <circle cx="34" cy="44" r="6" fill="rgba(255,255,255,0.5)"/>
+                    <circle cx="86" cy="44" r="6" fill="rgba(255,255,255,0.5)"/>
+                    <rect x="55" y="34" width="10" height="54" rx="5" fill="#333" stroke="#222" stroke-width="2"/>
+                    <path d="M57 34 Q48 18 40 22" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M63 34 Q72 18 80 22" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`
+        }
+    };
+
+    function renderShape() {
+        if (!answer) return;
+        const shapeObj = shapes[currentShape];
+        document.getElementById("colorBox").innerHTML = shapeObj.svg(answer.code);
+        document.getElementById("questionText").innerText = "What color is this " + shapeObj.label + "?";
+    }
+
+    function pickShape() {
+        const selected = document.getElementById("shapeSelect").value;
+        if (selected === "random") {
+            const keys = Object.keys(shapes);
+            currentShape = keys[Math.floor(Math.random() * keys.length)];
+        } else {
+            currentShape = selected;
+        }
+    }
+
+    function updateShape() {
+        pickShape();
+        playSound("click");
+        if (!gameOver) {
+            renderShape();
+        }
+    }
+
+    function getAudioCtx() {
+        if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+        }
+        return audioCtx;
+    }
+
+    function playNotes(notes, type = "sine", duration = 0.14, volume = 0.25, step = 0.1) {
+        if (!soundEnabled) return;
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+
+        notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now + idx * step);
+
+            gain.gain.setValueAtTime(0.001, now + idx * step);
+            gain.gain.exponentialRampToValueAtTime(volume, now + idx * step + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * step + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * step);
+            osc.stop(now + idx * step + duration);
+        });
+    }
+
+    function playSound(effect) {
+        if (!soundEnabled) return;
+        if (effect === "correct") {
+            playNotes([523.25, 659.25, 783.99], "sine", 0.16, 0.25, 0.09);
+        } else if (effect === "wrong") {
+            playNotes([280, 185], "triangle", 0.18, 0.25, 0.12);
+        } else if (effect === "click") {
+            playNotes([620], "sine", 0.06, 0.15, 0);
+        } else if (effect === "tick") {
+            playNotes([900], "square", 0.04, 0.08, 0);
+        } else if (effect === "gameover") {
+            playNotes([523.25, 659.25, 783.99, 1046.5], "sine", 0.22, 0.25, 0.11);
+        }
+    }
+
+    function speak(text) {
+        if (!voiceEnabled || !("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.rate = 1.05;
+        msg.pitch = 1.1;
+        window.speechSynthesis.speak(msg);
+    }
+
+    function toggleSound() {
+        soundEnabled = !soundEnabled;
+        const btn = document.getElementById("soundToggle");
+        btn.innerText = soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+        btn.classList.toggle("off", !soundEnabled);
+        if (soundEnabled) playSound("click");
+    }
+
+    function toggleVoice() {
+        voiceEnabled = !voiceEnabled;
+        const btn = document.getElementById("voiceToggle");
+        btn.innerText = voiceEnabled ? "🗣️ Voice: ON" : "🤐 Voice: OFF";
+        btn.classList.toggle("off", !voiceEnabled);
+        if (!voiceEnabled && "speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+        playSound("click");
+    }
+
+    let popupTimer = null;
+
+    const praises = [
+        "Yay! 🌟",
+        "Super Star! ⭐",
+        "Great Job! 🎉",
+        "Woohoo! 🎈",
+        "Awesome! 🌈"
+    ];
+
+    function showCelebration() {
+        const box = document.getElementById("colorBox");
+        box.classList.remove("celebrate", "oops");
+        void box.offsetWidth;
+        box.classList.add("celebrate");
+
+        const popup = document.getElementById("happyPopup");
+        popup.innerText = praises[Math.floor(Math.random() * praises.length)];
+        popup.classList.remove("show");
+        void popup.offsetWidth;
+        popup.classList.add("show");
+
+        clearTimeout(popupTimer);
+        popupTimer = setTimeout(() => {
+            popup.classList.remove("show");
+        }, 1200);
+
+        const layer = document.getElementById("confettiLayer");
+        const icons = ["⭐", "🌟", "✨", "🎈", "🎉", "🌈"];
+        const startX = window.innerWidth / 2;
+        const startY = window.innerHeight * 0.38;
+
+        for (let i = 0; i < 18; i++) {
+            const piece = document.createElement("span");
+            piece.className = "confetti-piece";
+            piece.innerText = icons[Math.floor(Math.random() * icons.length)];
+            piece.style.left = startX + "px";
+            piece.style.top = startY + "px";
+            const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
+            const dist = 110 + Math.random() * 170;
+            piece.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+            piece.style.setProperty("--dy", (Math.sin(angle) * dist + 70) + "px");
+            piece.style.setProperty("--rot", (Math.random() * 360 - 180) + "deg");
+            layer.appendChild(piece);
+            setTimeout(() => piece.remove(), 1200);
+        }
+    }
+
+    function hideCelebration() {
+        clearTimeout(popupTimer);
+        document.getElementById("happyPopup").classList.remove("show");
+        document.getElementById("colorBox").classList.remove("celebrate", "oops");
+    }
+
+    function nextQuestion() {
+
+        answered = false;
+        hideCelebration();
+
+        document.getElementById("result").innerText = "Tap the matching color! 😊";
+
+        let random = Math.floor(Math.random() * colors.length);
+        answer = colors[random];
+
+        pickShape();
+        renderShape();
+
+        let options = [answer];
+
+        while(options.length < 4) {
+            let randomColor = colors[Math.floor(Math.random() * colors.length)];
+            if(!options.includes(randomColor)) {
+                options.push(randomColor);
+            }
+        }
+
+        options.sort(() => Math.random() - 0.5);
+
+        let html = "";
+        for(let i = 0; i < options.length; i++) {
+            html += `<button class="option" onclick="checkAnswer('${options[i].name}')">
+                <span class="color-dot" style="background:${options[i].code};"></span>
+                <span>${options[i].name}</span>
+            </button>`;
+        }
+
+        document.getElementById("options").innerHTML = html;
+    }
+
+    function checkAnswer(color) {
+
+        if(answered) return;
+
+        if(color === answer.name) {
+            answered = true;
+            addStar("match");
+
+            document.getElementById("result").innerText = "Yay! That is " + answer.name + "! 🎉";
+
+            playSound("correct");
+            speak("Yay! " + answer.name + " " + shapes[currentShape].label + "!");
+            showCelebration();
+        }
+        else {
+            const box = document.getElementById("colorBox");
+            box.classList.remove("celebrate", "oops");
+            void box.offsetWidth;
+            box.classList.add("oops");
+
+            document.getElementById("result").innerText =
+                "Almost! That's " + color + ". Let's find " + answer.name + " 😊";
+
+            playSound("click");
+            speak("That is " + color + ". Let's find " + answer.name);
+        }
+    }
+
+    function startGame() {
+        answered = false;
+        document.getElementById("result").innerText = "Tap the matching color! 😊";
+        nextQuestion();
+    }
+
+    /* ==========================================
+       LITTLE LEARNERS: PROGRESS & NAVIGATION
+       ========================================== */
+    const STORAGE_KEY = "littleLearnersProgress_v1";
+
+    let progress = loadProgress();
+
+    function loadProgress() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) return JSON.parse(saved);
+        } catch (e) {}
+        return {
+            stars: 0,
+            learn: 0,
+            balloon: 0,
+            match: 0,
+            coloring: 0,
+            animals: 0
+        };
+    }
+
+    function saveProgress() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {}
+        document.getElementById("score").innerText = progress.stars;
+    }
+
+    function addStar(activityKey) {
+        progress.stars += 1;
+        if (activityKey && progress[activityKey] !== undefined) {
+            progress[activityKey] += 1;
+        }
+        saveProgress();
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+        document.getElementById(screenId).classList.add("active");
+        document.getElementById("homeBtn").style.display = (screenId === "screen-home") ? "none" : "inline-block";
+    }
+
+    function goHome(pushHistory = true) {
+        playSound("click");
+        hideCelebration();
+        showScreen("screen-home");
+        if (pushHistory) {
+            history.pushState({ activity: null }, "", "#home");
+        }
+        speak("Choose a game to play!");
+    }
+
+    function openActivity(name, pushHistory = true) {
+        playSound("click");
+        hideCelebration();
+
+        if (pushHistory) {
+            history.pushState({ activity: name }, "", "#" + name);
+        }
+
+        if (name === "learn") {
+            showScreen("screen-learn");
+            initLearnColors();
+            speak("Tap any color!");
+        } else if (name === "balloon") {
+            showScreen("screen-balloon");
+            initBalloonPop();
+        } else if (name === "match") {
+            showScreen("screen-match");
+            startGame();
+            speak("What color is this " + shapes[currentShape].label + "?");
+        } else if (name === "coloring") {
+            showScreen("screen-coloring");
+            initColoring();
+            speak("Tap a color, then tap the picture!");
+        } else if (name === "animals") {
+            showScreen("screen-animals");
+            initAnimals();
+            speak("Tap an animal to hear its sound!");
+        } else if (name === "rewards") {
+            showScreen("screen-rewards");
+            renderRewards();
+            speak("Look at your stars and stickers!");
+        }
+    }
+
+    /* ==========================================
+       1. LEARN COLORS
+       ========================================== */
+    let learnTapCount = 0;
+
+    function initLearnColors() {
+        const tilesEl = document.getElementById("learnTiles");
+        tilesEl.innerHTML = colors.map((c, idx) => `
+            <button class="color-tile" onclick="selectLearnColor(${idx})">
+                <span class="color-dot" style="background:${c.code};"></span>
+                <span>${c.name}</span>
+            </button>
+        `).join("");
+
+        selectLearnColor(0, true);
+    }
+
+    function selectLearnColor(idx, silent = false) {
+        const c = colors[idx];
+        const shapeKeys = Object.keys(shapes);
+        const shapeKey = shapeKeys[idx % shapeKeys.length];
+        const shapeObj = shapes[shapeKey];
+
+        document.getElementById("learnStage").innerHTML = shapeObj.svg(c.code);
+        const label = document.getElementById("learnColorName");
+        label.innerText = c.name + " " + shapeObj.label;
+        label.style.color = (c.code === "yellow") ? "#ca8a04" : c.code;
+
+        if (!silent) {
+            playSound("click");
+            speak(c.name + "! " + c.name + " " + shapeObj.label);
+            learnTapCount++;
+            if (learnTapCount % 3 === 0) {
+                addStar("learn");
+                playSound("correct");
+                showCelebration();
+            }
+        }
+    }
+
+    /* ==========================================
+       2. BALLOON POP
+       ========================================== */
+    let balloonTarget = null;
+
+    function balloonSvg(color) {
+        return `
+            <svg viewBox="0 0 90 130" xmlns="http://www.w3.org/2000/svg">
+                <path d="M45 92 Q38 106 47 116 Q54 124 44 130" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+                <polygon points="40,92 50,92 45,84" fill="${color}" stroke="#222" stroke-width="2"/>
+                <ellipse cx="45" cy="46" rx="34" ry="40" fill="${color}" stroke="#222" stroke-width="3"/>
+                <ellipse cx="32" cy="30" rx="8" ry="13" fill="rgba(255,255,255,0.5)" transform="rotate(-20 32 30)"/>
+            </svg>`;
+    }
+
+    function initBalloonPop() {
+        const shuffled = [...colors].sort(() => Math.random() - 0.5).slice(0, 5);
+        balloonTarget = shuffled[Math.floor(Math.random() * shuffled.length)];
+
+        document.getElementById("balloonPrompt").innerText = "Pop the " + balloonTarget.name + " balloon!";
+        document.getElementById("balloonTargetDot").style.background = balloonTarget.code;
+        document.getElementById("balloonResult").innerText = "Tap the " + balloonTarget.name + " balloon! 🎈";
+
+        const field = document.getElementById("balloonField");
+        field.innerHTML = shuffled.map((c, i) => `
+            <button class="balloon-btn" style="animation-delay:${i * 0.45}s;" onclick="handleBalloonTap(this, '${c.name}')">
+                ${balloonSvg(c.code)}
+            </button>
+        `).join("");
+
+        speakBalloonPrompt();
+    }
+
+    function speakBalloonPrompt() {
+        if (balloonTarget) {
+            speak("Pop the " + balloonTarget.name + " balloon!");
+        }
+    }
+
+    function handleBalloonTap(btn, colorName) {
+        if (btn.classList.contains("popped")) return;
+
+        if (colorName === balloonTarget.name) {
+            btn.classList.add("popped");
+            addStar("balloon");
+            playSound("correct");
+            showCelebration();
+            document.getElementById("balloonResult").innerText = "Pop! Yay, " + colorName + "! 🎉";
+            speak("Yay! " + colorName + " balloon!");
+            setTimeout(() => {
+                if (document.getElementById("screen-balloon").classList.contains("active")) {
+                    initBalloonPop();
+                }
+            }, 1300);
+        } else {
+            playSound("click");
+            document.getElementById("balloonResult").innerText =
+                "That's " + colorName + "! Let's find " + balloonTarget.name + " 😊";
+            speak("That's " + colorName + ". Find " + balloonTarget.name);
+        }
+    }
+
+    /* ==========================================
+       3. MAGIC COLORING
+       ========================================== */
+    let selectedPaint = "red";
+    let currentPicture = "apple";
+    let paintedPartsCount = 0;
+    let coloringRewarded = false;
+
+    const coloringTemplates = {
+        apple: `
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <path d="M60 30 C58 18, 66 10, 74 12" fill="none" stroke="#5c3a21" stroke-width="5" stroke-linecap="round"/>
+                <path class="paint-part" onclick="paintPart(this)" d="M62 24 C74 12, 90 16, 86 28 C78 32, 66 30, 62 24 Z" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <path class="paint-part" onclick="paintPart(this)" d="M60 34 C42 24, 18 36, 20 66 C22 94, 42 108, 56 104 C59 103, 61 103, 64 104 C78 108, 98 94, 100 66 C102 36, 78 24, 60 34 Z" fill="#ffffff" stroke="#222" stroke-width="3"/>
+            </svg>`,
+        butterfly: `
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <ellipse class="paint-part" onclick="paintPart(this)" cx="36" cy="46" rx="24" ry="20" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <ellipse class="paint-part" onclick="paintPart(this)" cx="84" cy="46" rx="24" ry="20" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <ellipse class="paint-part" onclick="paintPart(this)" cx="40" cy="78" rx="18" ry="16" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <ellipse class="paint-part" onclick="paintPart(this)" cx="80" cy="78" rx="18" ry="16" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <rect class="paint-part" onclick="paintPart(this)" x="55" y="34" width="10" height="54" rx="5" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <path d="M57 34 Q48 18 40 22" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M63 34 Q72 18 80 22" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`,
+        fish: `
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <polygon class="paint-part" onclick="paintPart(this)" points="84,60 110,38 110,82" fill="#ffffff" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+                <path class="paint-part" onclick="paintPart(this)" d="M50 30 Q62 16 70 32" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <ellipse class="paint-part" onclick="paintPart(this)" cx="52" cy="60" rx="38" ry="26" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <circle cx="32" cy="54" r="5" fill="#222"/>
+                <path d="M22 68 Q28 73 35 69" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`,
+        flower: `
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <rect class="paint-part" onclick="paintPart(this)" x="56" y="64" width="8" height="44" rx="4" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <circle class="paint-part" onclick="paintPart(this)" cx="60" cy="28" r="16" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <circle class="paint-part" onclick="paintPart(this)" cx="84" cy="48" r="16" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <circle class="paint-part" onclick="paintPart(this)" cx="36" cy="48" r="16" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <circle class="paint-part" onclick="paintPart(this)" cx="45" cy="70" r="16" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <circle class="paint-part" onclick="paintPart(this)" cx="75" cy="70" r="16" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                <circle class="paint-part" onclick="paintPart(this)" cx="60" cy="52" r="15" fill="#ffffff" stroke="#222" stroke-width="3"/>
+            </svg>`
+    };
+
+    function initColoring() {
+        const palette = document.getElementById("paintPalette");
+        palette.innerHTML = colors.map(c => `
+            <button class="paint-btn ${c.code === selectedPaint ? "selected" : ""}"
+                    style="background:${c.code};"
+                    aria-label="${c.name}"
+                    onclick="selectPaint('${c.code}', '${c.name}', this)">
+            </button>
+        `).join("");
+
+        renderColoringCanvas();
+    }
+
+    function selectPaint(code, name, btn) {
+        selectedPaint = code;
+        document.querySelectorAll(".paint-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        playSound("click");
+        speak(name);
+    }
+
+    function selectColoringPicture(pic, tabBtn) {
+        currentPicture = pic;
+        document.querySelectorAll(".coloring-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+        if (tabBtn) tabBtn.classList.add("active");
+        playSound("click");
+        renderColoringCanvas();
+    }
+
+    function renderColoringCanvas() {
+        paintedPartsCount = 0;
+        coloringRewarded = false;
+        document.getElementById("coloringCanvas").innerHTML = coloringTemplates[currentPicture];
+        document.getElementById("coloringStatus").innerText = "Pick a color and tap! ✨";
+    }
+
+    function clearColoring() {
+        playSound("click");
+        renderColoringCanvas();
+    }
+
+    function paintPart(el) {
+        el.setAttribute("fill", selectedPaint);
+        playSound("click");
+        paintedPartsCount++;
+        if (paintedPartsCount >= 2 && !coloringRewarded) {
+            coloringRewarded = true;
+            addStar("coloring");
+            playSound("correct");
+            showCelebration();
+            document.getElementById("coloringStatus").innerText = "Beautiful coloring! 🌟";
+            speak("Beautiful! Great coloring!");
+        }
+    }
+
+    /* ==========================================
+       4. ANIMAL WORLD
+       ========================================== */
+    const animals = [
+        {
+            name: "Cat",
+            color: "Orange",
+            soundWord: "Meow",
+            type: "cat",
+            svg: shapes.cat.svg("orange")
+        },
+        {
+            name: "Dog",
+            color: "Brown",
+            soundWord: "Woof",
+            type: "dog",
+            svg: `
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="26" cy="58" rx="12" ry="26" fill="#78350f" stroke="#222" stroke-width="3"/>
+                    <ellipse cx="94" cy="58" rx="12" ry="26" fill="#78350f" stroke="#222" stroke-width="3"/>
+                    <circle cx="60" cy="60" r="36" fill="#b45309" stroke="#222" stroke-width="3"/>
+                    <circle cx="46" cy="54" r="5" fill="#222"/>
+                    <circle cx="74" cy="54" r="5" fill="#222"/>
+                    <ellipse cx="60" cy="68" rx="9" ry="6" fill="#222"/>
+                    <path d="M50 78 Q60 86 70 78" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+                </svg>`
+        },
+        {
+            name: "Duck",
+            color: "Yellow",
+            soundWord: "Quack",
+            type: "duck",
+            svg: `
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="62" r="36" fill="#fde047" stroke="#222" stroke-width="3"/>
+                    <circle cx="46" cy="52" r="5" fill="#222"/>
+                    <circle cx="74" cy="52" r="5" fill="#222"/>
+                    <ellipse cx="60" cy="68" rx="16" ry="9" fill="#fb923c" stroke="#222" stroke-width="2.5"/>
+                </svg>`
+        },
+        {
+            name: "Frog",
+            color: "Green",
+            soundWord: "Ribbit",
+            type: "frog",
+            svg: `
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="38" cy="36" r="14" fill="#4ade80" stroke="#222" stroke-width="3"/>
+                    <circle cx="82" cy="36" r="14" fill="#4ade80" stroke="#222" stroke-width="3"/>
+                    <ellipse cx="60" cy="68" rx="40" ry="30" fill="#4ade80" stroke="#222" stroke-width="3"/>
+                    <circle cx="38" cy="36" r="6" fill="#222"/>
+                    <circle cx="82" cy="36" r="6" fill="#222"/>
+                    <path d="M40 72 Q60 86 80 72" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+                </svg>`
+        },
+        {
+            name: "Cow",
+            color: "Pink & White",
+            soundWord: "Moo",
+            type: "cow",
+            svg: `
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="24" cy="48" rx="12" ry="8" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                    <ellipse cx="96" cy="48" rx="12" ry="8" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                    <circle cx="60" cy="60" r="36" fill="#ffffff" stroke="#222" stroke-width="3"/>
+                    <circle cx="44" cy="42" r="8" fill="#334155"/>
+                    <circle cx="46" cy="56" r="4.5" fill="#222"/>
+                    <circle cx="74" cy="56" r="4.5" fill="#222"/>
+                    <ellipse cx="60" cy="76" rx="22" ry="14" fill="#fbcfe8" stroke="#222" stroke-width="2.5"/>
+                    <circle cx="52" cy="74" r="3" fill="#222"/>
+                    <circle cx="68" cy="74" r="3" fill="#222"/>
+                </svg>`
+        },
+        {
+            name: "Sheep",
+            color: "White",
+            soundWord: "Baa",
+            type: "sheep",
+            svg: `
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="40" cy="38" r="18" fill="#f8fafc" stroke="#222" stroke-width="3"/>
+                    <circle cx="80" cy="38" r="18" fill="#f8fafc" stroke="#222" stroke-width="3"/>
+                    <circle cx="34" cy="66" r="18" fill="#f8fafc" stroke="#222" stroke-width="3"/>
+                    <circle cx="86" cy="66" r="18" fill="#f8fafc" stroke="#222" stroke-width="3"/>
+                    <circle cx="60" cy="84" r="18" fill="#f8fafc" stroke="#222" stroke-width="3"/>
+                    <circle cx="60" cy="58" r="24" fill="#fde68a" stroke="#222" stroke-width="3"/>
+                    <circle cx="50" cy="55" r="4" fill="#222"/>
+                    <circle cx="70" cy="55" r="4" fill="#222"/>
+                    <path d="M54 66 Q60 72 66 66" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`
+        }
+    ];
+
+    function initAnimals() {
+        const grid = document.getElementById("animalGrid");
+        grid.innerHTML = animals.map((a, i) => `
+            <button class="animal-card" onclick="playAnimal(${i})">
+                ${a.svg}
+                <span>${a.name}</span>
+            </button>
+        `).join("");
+    }
+
+    function playAnimalSound(type) {
+        if (!soundEnabled) return;
+        if (type === "cat") playNotes([650, 520], "sine", 0.22, 0.2, 0.14);
+        else if (type === "dog") playNotes([260, 210], "triangle", 0.14, 0.22, 0.14);
+        else if (type === "duck") playNotes([480, 480], "sawtooth", 0.12, 0.14, 0.16);
+        else if (type === "frog") playNotes([220, 340], "sine", 0.12, 0.22, 0.12);
+        else if (type === "cow") playNotes([160, 145], "triangle", 0.35, 0.2, 0.18);
+        else if (type === "sheep") playNotes([340, 370, 340], "sine", 0.12, 0.18, 0.1);
+    }
+
+    function playAnimal(index) {
+        const a = animals[index];
+        playAnimalSound(a.type);
+        addStar("animals");
+        document.getElementById("animalStatus").innerText = `${a.soundWord}! ${a.color} ${a.name}! 🐾`;
+        speak(`${a.soundWord}! This is a ${a.color} ${a.name}!`);
+    }
+
+    /* ==========================================
+       5. MY REWARDS & PARENT DASHBOARD
+       ========================================== */
+    function renderRewards() {
+        const badges = [
+            { icon: "🎨", name: "Color Explorer", unlocked: progress.learn >= 1 },
+            { icon: "🎈", name: "Balloon Popper", unlocked: progress.balloon >= 1 },
+            { icon: "🧩", name: "Color Matcher", unlocked: progress.match >= 1 },
+            { icon: "🖌️", name: "Little Artist", unlocked: progress.coloring >= 1 },
+            { icon: "🐾", name: "Animal Friend", unlocked: progress.animals >= 1 },
+            { icon: "🏆", name: "Super Star", unlocked: progress.stars >= 10 }
+        ];
+
+        document.getElementById("rewardEncouragement").innerText =
+            `You have ${progress.stars} Stars! Keep shining! 🌟`;
+
+        document.getElementById("badgesList").innerHTML = badges.map(b => `
+            <div class="badge-item ${b.unlocked ? "" : "locked"}">
+                <div style="font-size: 26px;">${b.unlocked ? b.icon : "🔒"}</div>
+                <div>${b.name}</div>
+            </div>
+        `).join("");
+
+        const rows = [
+            { label: "🎨 Learn Colors", count: progress.learn },
+            { label: "🎈 Balloon Pop", count: progress.balloon },
+            { label: "🧩 Match Colors", count: progress.match },
+            { label: "🖌️ Magic Coloring", count: progress.coloring },
+            { label: "🐾 Animal World", count: progress.animals }
+        ];
+
+        document.getElementById("parentProgressList").innerHTML =
+            `<div class="progress-row"><span>⭐ Total Stars</span><span>${progress.stars}</span></div>` +
+            rows.map(r => `<div class="progress-row"><span>${r.label}</span><span>${r.count} done</span></div>`).join("");
+    }
+
+    function resetProgress() {
+        if (confirm("Reset all stars and activity progress?")) {
+            progress = { stars: 0, learn: 0, balloon: 0, match: 0, coloring: 0, animals: 0 };
+            saveProgress();
+            renderRewards();
+            playSound("click");
+        }
+    }
+
+    window.addEventListener("popstate", function(event) {
+        const state = event.state;
+        if (state && state.activity) {
+            openActivity(state.activity, false);
+        } else {
+            hideCelebration();
+            showScreen("screen-home");
+        }
+    });
+
+    // Initialize app on homepage
+    saveProgress();
+    history.replaceState({ activity: null }, "", "#home");
+    showScreen("screen-home");
+
+</script>
+
+</body>
+</html>
